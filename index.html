@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="Organiza los gastos, presupuestos y ahorros del hogar.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Hogar en Orden</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">⌂</div><div><strong>Hogar en Orden</strong><small>Tu economía, más clara.</small></div></div>
+    <div class="top-actions"><span class="local-pill"><i></i> Datos en este celular</span><button id="backupBtn" class="ghost">Respaldo</button></div>
+  </header>
+  <main class="shell">
+    <section class="welcome">
+      <div><p class="eyebrow">CONTROL DEL HOGAR</p><h1>Que las cuentas estén<br><em>en orden.</em></h1><p class="muted">Registra, organiza y entiende a dónde va tu dinero.</p></div>
+      <button id="quickAdd" class="primary">＋ Registrar movimiento</button>
+    </section>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-view="inicio">Resumen</button>
+      <button class="tab" data-view="movimientos">Movimientos</button>
+      <button class="tab" data-view="presupuestos">Presupuestos</button>
+      <button class="tab" data-view="vehiculos">Vehículos</button>
+      <button class="tab" data-view="ajustes">Ajustes y respaldo</button>
+    </nav>
+    <section id="view"></section>
+    <footer>Hogar en Orden · Versión inicial · Tus registros permanecen en este dispositivo.</footer>
+  </main>
+  <dialog id="movementDialog">
+    <form id="movementForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NUEVO REGISTRO</p><h2>Movimiento del hogar</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <div class="form-grid">
+        <label>Tipo<select name="type"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select></label>
+        <label>Fecha<input name="date" type="date" required></label>
+        <label class="wide">Concepto<input name="concept" maxlength="90" placeholder="Ej. Mercado de la semana" required></label>
+        <label>Valor (COP)<input name="amount" type="number" min="1" step="1" placeholder="0" required></label>
+        <label>Categoría<select name="category" id="categorySelect"></select></label>
+        <label>Área<select name="area"><option>Hogar</option><option>Carro</option><option>Moto</option><option>Universidad / hijos</option><option>Personal</option><option>Otro</option></select></label>
+        <label>Medio de pago<select name="method"><option>Efectivo</option><option>Débito</option><option>Crédito</option><option>Transferencia</option><option>Otro</option></select></label>
+        <label class="wide">Nota (opcional)<input name="note" maxlength="180" placeholder="Detalle adicional"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="ghost" id="cancelDialog">Cancelar</button><button class="primary" type="submit">Guardar movimiento</button></div>
+      <p class="tiny">Los movimientos se guardan localmente en este celular.</p>
+    </form>
+  </dialog>
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
